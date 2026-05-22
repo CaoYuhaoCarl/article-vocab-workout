@@ -1,12 +1,24 @@
 # building-artivocab-workout
 
+<p align="center">
+  <img src="assets/banner.png" alt="building-artivocab-workout banner">
+</p>
+
+<p align="center">
+  <a href="#building-artivocab-workout"><img src="https://img.shields.io/badge/Harness-Agent%20Skill-2f855a?style=flat-square" alt="Harness: Agent Skill"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/version-1.0.0-2563eb?style=flat-square" alt="Version 1.0.0"></a>
+  <a href="#安装方法"><img src="https://img.shields.io/badge/install-npx%20skills-f97316?style=flat-square" alt="Install with npx skills"></a>
+</p>
+
 > Article + Vocabulary + Workout: 把一篇英语文章变成可直接上课使用的词汇完形训练。
+>
+> Article -> Vocabulary + Reading + Writing: 把一篇英语文章变成可直接上课/练习使用的全面训练。
 
 `building-artivocab-workout` 是一个 skill，用来从新闻、短文或 Day_test 模板中生成结构化的中英双语阅读练习。它不只是挖空单词，而是围绕理解、语法敏感度、搭配、词形变化和输出迁移，生成一套完整的课堂训练材料。
 
 ## 安装方法
 
-推荐使用 `npx skills` CLI 安装。它会自动识别你正在使用的 Agent（Claude Code、Codex 等），并把 skill 放到对应目录。
+推荐使用 [`npx skills`](https://www.npmjs.com/package/skills) CLI 一键安装。它会自动识别你正在使用的 Agent（Claude Code、Codex、Gemini、Hermes、Openclaw 等 agent），并把 skill 放到对应目录。
 
 ```bash
 npx skills add CaoYuhaoCarl/building-artivocab-workout
@@ -45,12 +57,20 @@ npx skills remove kb-retriever  # 卸载指定 skill
 
 ```text
 用 building-artivocab-workout 帮我把这篇文章做成词汇完形训练。
+<直接粘贴文章到这儿>
 ```
 
 或：
 
 ```text
 帮我做阅读练习题，包含词汇表、完形填空和答案高亮。
+<直接粘贴文章到这儿>
+```
+
+或：
+
+```text
+/building-artivocab-workout <直接粘贴文章到这儿>
 ```
 
 默认输出会保存到 `assets/config.md` 中配置的 `output_dir`，文件名采用：
@@ -65,6 +85,7 @@ YYYY_MM_DD_article_name.md
 .
 ├── SKILL.md                         # skill 入口与核心工作流
 ├── README.md                        # 项目说明
+├── LICENSE                          # MIT 开源协议
 ├── assets/
 │   ├── config.md                    # 输出路径和命名规则
 │   ├── day_test_template_v2.md       # Day_test 空白模板
@@ -91,3 +112,16 @@ YYYY_MM_DD_article_name.md
 - 修改输出目录或文件命名时，更新 `assets/config.md`。
 - 修改 Task 1 格式时，更新 `assets/group_format_template.md`，并运行对应校验脚本。
 
+## 推荐学习
+
+如果你想把这个 skill 做成可复用的长期工作流，推荐先看这几份资料：
+
+- **学习 skill 是什么**: [What are Skills?](https://support.claude.com/en/articles/12512176-what-are-skills) - Claude Help Center 对 skill 的概念、工作方式和适用场景做了快速解释。
+- **学习如何创建标准 skill**: [Introduction to agent skills](https://anthropic.skilljar.com/introduction-to-agent-skills/434525) - Anthropic 课程，覆盖 `SKILL.md` frontmatter、目录组织、触发描述和分发。
+- **理解 skill 与 hooks、subagents、MCP 的区别**: [Agent Skills with Anthropic](https://learn.deeplearning.ai/courses/agent-skills-with-anthropic/lesson/ldn5c3/introduction?startTime=0) - DeepLearning.AI 课程，从 tools、MCP、subagents 到组合式 agent workflow 做系统梳理。
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
+
+Contact: X [@CaoYuhaoCarl](https://x.com/CaoYuhaoCarl) · Telegram [@caoyuhaocarl](https://t.me/caoyuhaocarl) · WeChat `caoyuhaocarl`
